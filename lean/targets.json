@@ -24,6 +24,30 @@
           "value": "该猜想要求证明由包含积分与复合的形式方程隐式确定的系数的一致同余性。结论涉及所有大于 2 的下标，超出了条目所列的有限数据。"
         }
       },
+      "review": {
+        "boundary_cases": "Offset one excludes degree zero. Indices 1 and 2 are included in integrality alone. The divisibility branch begins at index 3.",
+        "correspondence": {
+          "conclusion": "For each n≥1 the scaled coefficient is an integer, and for each n>2 it is ten times an integer.",
+          "correspondence": "The four antecedent conjuncts represent the defining data and both integer-witness conclusions use the same EGF scaling.",
+          "definitions": "A is a rational formal EGF and G its normalized primitive. Each exponential coefficient is the ordinary coefficient multiplied by n!.",
+          "hypotheses": "Both constant coefficients vanish, derivative of G equals A, and substitution of X−G into A yields X+G.",
+          "reviewer": "site-review-liOj9rEzvLOGBa3xjLLuI-gehT5SWmr-J4yUh-pG4FY",
+          "scope": "The second branch is the only original conjecture. The first formalizes the integer-sequence convention of the defining data.",
+          "source_statement": "The sole A277403 COMMENTS conjecture reads “a(n) is divisible by 10 for n>2 (conjecture).” NAME, OFFSET, FORMULA and EXAMPLE fix the sequence."
+        },
+        "dependencies": "The target uses Mathlib formal series, derivative, substitution and factorial scaling. The subsequent reference solution invokes fixed TrureTuring result.",
+        "domains": "The series have rational coefficients, degrees are natural numbers, and values are compared to rational casts of integer witnesses.",
+        "evidence": {
+          "audit_sha256": "f79b5cdf2c3da913c909ce663cf2856b3d370e9807775da9bb9665740f46c68f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2dac20804738da49b908bcf92e3805c2663dcf80cc6239a2e19f676e4f928c6c"
+        },
+        "nonvacuity": "The fixed upstream source_equation provides an admissible pair. The upstream result applies seq_unique to identify the coefficients of every admissible pair.",
+        "preparer": "site-publication-b05e59b0184ffd4ff7b4e0edcedec7a0289a9da6",
+        "reviewer": "site-review-liOj9rEzvLOGBa3xjLLuI-gehT5SWmr-J4yUh-pG4FY",
+        "source_sha256": "fdcd325d7ccaefc7fb6667b2e763a04bbb631dfd5205c01f97284945c7f388e6",
+        "target_digest": "2e226cabe148599171f1dc34bf19af6cf9ba19081cdb305b0f615288faa77233"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "b05e59b0184ffd4ff7b4e0edcedec7a0289a9da6",
         "sha256": "fdcd325d7ccaefc7fb6667b2e763a04bbb631dfd5205c01f97284945c7f388e6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2e226cabe148599171f1dc34bf19af6cf9ba19081cdb305b0f615288faa77233"
     }
   }
