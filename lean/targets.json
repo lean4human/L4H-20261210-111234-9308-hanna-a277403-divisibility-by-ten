@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111234-9308-hanna-a277403-divisibility-by-ten",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A,G\\in\\mathbb{Q}[[x]]$ be formal power series with $A(0)=G(0)=0$, $G'(x)=A(x)$ and\n$$\nA(x-G(x))=x+G(x).\n$$\nDefine the exponential generating function coefficients by $a(n)=n!\\,[x^n]A(x)$ for $n\\ge 1$, so that\n$$\nA(x)=\\sum_{n\\ge 1}a(n)\\frac{x^n}{n!}.\n$$\nProve that $a(n)\\in\\mathbb{Z}$ for every $n\\ge 1$ and that\n$$\na(n)\\in 10\\mathbb{Z}\\qquad\\text{for every }n>2.\n$$\nThe latter assertion is the conjecture recorded in OEIS A277403.",
+          "title": "Hanna’s divisibility-by-10 conjecture for OEIS A277403",
+          "value": "The conjecture asks for a uniform congruence for coefficients specified implicitly by a formal composition involving an integral. It concerns every index greater than two, beyond the finite data recorded in the entry."
+        },
+        "zh": {
+          "statement": "设 $A,G\\in\\mathbb{Q}[[x]]$ 为形式幂级数，满足 $A(0)=G(0)=0$、$G'(x)=A(x)$ 以及\n$$\nA(x-G(x))=x+G(x).\n$$\n对 $n\\ge 1$ 定义指数生成函数的系数 $a(n)=n!\\,[x^n]A(x)$，即\n$$\nA(x)=\\sum_{n\\ge 1}a(n)\\frac{x^n}{n!}.\n$$\n证明对每个 $n\\ge 1$ 均有 $a(n)\\in\\mathbb{Z}$，并且\n$$\na(n)\\in 10\\mathbb{Z}\\qquad\\text{对每个 }n>2.\n$$\n后一断言即 OEIS A277403 所载的猜想。",
+          "title": "Hanna 关于 OEIS A277403 数列被 10 整除的猜想",
+          "value": "该猜想要求证明由包含积分与复合的形式方程隐式确定的系数的一致同余性。结论涉及所有大于 2 的下标，超出了条目所列的有限数据。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A277403, revision 21, COMMENTS: “a(n) is divisible by 10 for n>2 (conjecture).” The NAME field states the functional equation, OFFSET gives the first index 1, FORMULA introduces G, and EXAMPLE exhibits the zero-constant exponential generating function.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is the author of the OEIS A277403 entry and its recorded conjecture. The TrureTuring project has a complete Lean proof in D5.S1.Recurrence.Residue.HannaIntegralCompositionDivTen.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The proof establishes the integer coefficients and all-index congruence for the defining formal equation.",
+        "revision": "b05e59b0184ffd4ff7b4e0edcedec7a0289a9da6",
+        "sha256": "fdcd325d7ccaefc7fb6667b2e763a04bbb631dfd5205c01f97284945c7f388e6"
+      },
+      "state": "preparing",
+      "target_digest": "2e226cabe148599171f1dc34bf19af6cf9ba19081cdb305b0f615288faa77233"
+    }
+  }
 }
