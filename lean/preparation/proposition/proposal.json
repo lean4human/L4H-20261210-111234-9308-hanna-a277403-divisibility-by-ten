@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A,G\\in\\mathbb{Q}[[x]]$ be formal power series",
+      "id": "series-domain",
+      "lean_fragment": "∀ (A G : PowerSeries ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $A(0)=G(0)=0$, $G'(x)=A(x)$",
+      "id": "zero-constant-terms",
+      "lean_fragment": "constantCoeff A = 0 ∧ constantCoeff G = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$A(0)=G(0)=0$, $G'=A$. These conditions specify the formal integral with zero integration constant",
+      "id": "formal-primitive",
+      "lean_fragment": "PowerSeries.derivative G = A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA(x-G(x))=x+G(x).\n$$",
+      "id": "composition-equation",
+      "lean_fragment": "A.subst (X - G) = X + G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the exponential generating function coefficients by $a(n)=n!\\,[x^n]A(x)$ for $n\\ge 1$, so that\n$$\nA(x)=\\sum_{n\\ge 1}a(n)\\frac{x^n}{n!}.\n$$",
+      "id": "egf-normalization",
+      "lean_fragment": "(Nat.factorial n : ℚ) * coeff n A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $a(n)\\in\\mathbb{Z}$ for every $n\\ge 1$ and that",
+      "id": "positive-integrality",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →\n      ∃ a : ℤ, (Nat.factorial n : ℚ) * coeff n A = (a : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)\\in 10\\mathbb{Z}\\qquad\\text{for every }n>2.",
+      "id": "divisibility-by-ten",
+      "lean_fragment": "∀ n : ℕ, 2 < n →\n      ∃ k : ℤ, (Nat.factorial n : ℚ) * coeff n A = ((10 * k : ℤ) : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b05e59b0184ffd4ff7b4e0edcedec7a0289a9da6",
+  "reading": {
+    "en": {
+      "contribution": "The target states the generating-function hypotheses for rational formal series and the two unbounded coefficient conclusions explicitly.",
+      "credit": "Paul D. Hanna is credited for A277403 and its COMMENTS conjecture. TrureTuring supplies the later complete Lean result.",
+      "motivation": "The formal composition determines a generating function with a uniform divisibility question about its exponential coefficients.",
+      "statement": "Let $A,G\\in\\mathbb{Q}[[x]]$ be formal power series with $A(0)=G(0)=0$, $G'(x)=A(x)$ and\n$$\nA(x-G(x))=x+G(x).\n$$\nDefine the exponential generating function coefficients by $a(n)=n!\\,[x^n]A(x)$ for $n\\ge 1$, so that\n$$\nA(x)=\\sum_{n\\ge 1}a(n)\\frac{x^n}{n!}.\n$$\nProve that $a(n)\\in\\mathbb{Z}$ for every $n\\ge 1$ and that\n$$\na(n)\\in 10\\mathbb{Z}\\qquad\\text{for every }n>2.\n$$\nThe latter assertion is the conjecture recorded in OEIS A277403.",
+      "title": "Hanna’s divisibility-by-10 conjecture for OEIS A277403"
+    },
+    "zh": {
+      "contribution": "Lean 目标明确有理形式幂级数对的四个条件，并同时给出正下标整数性和严格大于 2 时的 10 整除性。",
+      "credit": "OEIS A277403 条目及 COMMENTS 栏猜想归于 Paul D. Hanna，后续完整 Lean 证明引用固定版本的 TrureTuring 定理 result。",
+      "motivation": "包含形式积分和复合的方程确定指数生成函数，原条目提出其各个较高下标系数的统一整除性。",
+      "statement": "设 $A,G\\in\\mathbb{Q}[[x]]$ 为形式幂级数，满足 $A(0)=G(0)=0$、$G'(x)=A(x)$ 以及\n$$\nA(x-G(x))=x+G(x).\n$$\n对 $n\\ge 1$ 定义指数生成函数的系数 $a(n)=n!\\,[x^n]A(x)$，即\n$$\nA(x)=\\sum_{n\\ge 1}a(n)\\frac{x^n}{n!}.\n$$\n证明对每个 $n\\ge 1$ 均有 $a(n)\\in\\mathbb{Z}$，并且\n$$\na(n)\\in 10\\mathbb{Z}\\qquad\\text{对每个 }n>2.\n$$\n后一断言即 OEIS A277403 所载的猜想。",
+      "title": "Hanna 关于 OEIS A277403 数列被 10 整除的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111234-9308-hanna-a277403-divisibility-by-ten",
+  "review_scope": {
+    "boundary_cases": "Offset one excludes degree zero. Indices 1 and 2 are included in integrality alone. The divisibility branch begins at index 3.",
+    "correspondence": {
+      "conclusion": "For each n≥1 the scaled coefficient is an integer, and for each n>2 it is ten times an integer.",
+      "correspondence": "The four antecedent conjuncts represent the defining data and both integer-witness conclusions use the same EGF scaling.",
+      "definitions": "A is a rational formal EGF and G its normalized primitive. Each exponential coefficient is the ordinary coefficient multiplied by n!.",
+      "hypotheses": "Both constant coefficients vanish, derivative of G equals A, and substitution of X−G into A yields X+G.",
+      "reviewer": "site-review-liOj9rEzvLOGBa3xjLLuI-gehT5SWmr-J4yUh-pG4FY",
+      "scope": "The second branch is the only original conjecture. The first formalizes the integer-sequence convention of the defining data.",
+      "source_statement": "The sole A277403 COMMENTS conjecture reads “a(n) is divisible by 10 for n>2 (conjecture).” NAME, OFFSET, FORMULA and EXAMPLE fix the sequence."
+    },
+    "dependencies": "The target uses Mathlib formal series, derivative, substitution and factorial scaling. The subsequent reference solution invokes fixed TrureTuring result.",
+    "domains": "The series have rational coefficients, degrees are natural numbers, and values are compared to rational casts of integer witnesses.",
+    "nonvacuity": "The fixed upstream source_equation provides an admissible pair. The upstream result applies seq_unique to identify the coefficients of every admissible pair.",
+    "preparer": "site-publication-b05e59b0184ffd4ff7b4e0edcedec7a0289a9da6",
+    "reviewer": "site-review-liOj9rEzvLOGBa3xjLLuI-gehT5SWmr-J4yUh-pG4FY",
+    "source_sha256": "fdcd325d7ccaefc7fb6667b2e763a04bbb631dfd5205c01f97284945c7f388e6",
+    "target_digest": "2e226cabe148599171f1dc34bf19af6cf9ba19081cdb305b0f615288faa77233"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A277403, revision 21, COMMENTS: “a(n) is divisible by 10 for n>2 (conjecture).” The NAME field states the functional equation, OFFSET gives the first index 1, FORMULA introduces G, and EXAMPLE exhibits the zero-constant exponential generating function.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is the author of the OEIS A277403 entry and its recorded conjecture. The TrureTuring project has a complete Lean proof in D5.S1.Recurrence.Residue.HannaIntegralCompositionDivTen.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The proof establishes the integer coefficients and all-index congruence for the defining formal equation.",
+    "revision": "b05e59b0184ffd4ff7b4e0edcedec7a0289a9da6",
+    "sha256": "fdcd325d7ccaefc7fb6667b2e763a04bbb631dfd5205c01f97284945c7f388e6"
+  },
+  "source_digest": "fdcd325d7ccaefc7fb6667b2e763a04bbb631dfd5205c01f97284945c7f388e6",
+  "sources": {
+    "README.md": {
+      "sha256": "fdcd325d7ccaefc7fb6667b2e763a04bbb631dfd5205c01f97284945c7f388e6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\ndef wishpool_target_prop : Prop :=\n  ∀ (A G : PowerSeries ℚ),\n    (constantCoeff A = 0 ∧ constantCoeff G = 0 ∧\n      PowerSeries.derivative G = A ∧ A.subst (X - G) = X + G) →\n    (∀ n : ℕ, 1 ≤ n →\n      ∃ a : ℤ, (Nat.factorial n : ℚ) * coeff n A = (a : ℚ)) ∧\n    (∀ n : ℕ, 2 < n →\n      ∃ k : ℤ, (Nat.factorial n : ℚ) * coeff n A = ((10 * k : ℤ) : ℚ))\n",
+    "state": "preparing",
+    "target_digest": "2e226cabe148599171f1dc34bf19af6cf9ba19081cdb305b0f615288faa77233"
+  },
+  "target_id": "proposition"
+}

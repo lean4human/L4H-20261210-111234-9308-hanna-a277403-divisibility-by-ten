@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero remains in the series and is fixed separately by two equalities.",
+      "clause": "series-domain",
+      "conclusion": "Both coefficient conclusions apply to every such pair of series.",
+      "definitions": "PowerSeries ℚ expresses the univariate rational formal EGF and its primitive.",
+      "dependencies": "This uses Mathlib formal series and requires no analytic convergence.",
+      "hypotheses": "The binder sets the domain. The four displayed conditions restrict admissible pairs.",
+      "nonvacuity": "The fixed source_equation supplies sourceA and sourceG of this type as an admissible pair.",
+      "quantifiers": "A and G are both universally quantified before the implication.",
+      "scope_and_credit": "Hanna states the EGF in NAME and EXAMPLE. The rational formal interpretation is recorded in the fixed dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A has no degree-zero term. The constant coefficient of X−G also vanishes.",
+      "clause": "zero-constant-terms",
+      "conclusion": "The zero conditions belong to the antecedent for both coefficient objectives.",
+      "definitions": "Evaluation at zero means the constant coefficient of the series.",
+      "dependencies": "The zero constant of X−G makes the stated formal composition well-defined.",
+      "hypotheses": "The first two conjuncts implement the zero terms of A and the normalized G.",
+      "nonvacuity": "The first two branches of fixed source_equation establish the zero constants.",
+      "quantifiers": "Both equalities hold for each admissible pair independently of the index n.",
+      "scope_and_credit": "Hanna’s EXAMPLE and formal integration in PROG supply the zero-term convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-degree term of G fixes the constant of integration over ℚ.",
+      "clause": "formal-primitive",
+      "conclusion": "The primitive relation characterizes input to both integer-witness conclusions.",
+      "definitions": "PowerSeries.derivative G denotes the formal derivative of G with respect to the indeterminate.",
+      "dependencies": "The rational coefficient domain permits division by each positive integer when integrating.",
+      "hypotheses": "The third condition imposes G′=A and is accompanied by G having zero constant.",
+      "nonvacuity": "The derivative branch of fixed source_equation verifies this relation for sourceG and sourceA.",
+      "quantifiers": "The formal derivative equality is required for each series pair and is a whole-series identity.",
+      "scope_and_credit": "FORMULA introduces G as Hanna’s integral and EXAMPLE shows the same normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The argument X−G has zero constant, so composition at every degree is meaningful.",
+      "clause": "composition-equation",
+      "conclusion": "The formal composition is a defining equality in the antecedent of both conclusions.",
+      "definitions": "X is the formal indeterminate and subst inserts X−G into the outer series A.",
+      "dependencies": "The equation uses Mathlib formal substitution at a zero-constant series.",
+      "hypotheses": "The fourth conjunct uses the inner minus and the right-hand plus of NAME.",
+      "nonvacuity": "The fourth branch of fixed source_equation witnesses the exact displayed equation.",
+      "quantifiers": "This equality constrains each pair before quantifying over coefficient indices.",
+      "scope_and_credit": "Hanna’s NAME equation appears here with the normalized integral called G, as in FORMULA.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower limit is one. The separate zero constant recovers the omitted degree-zero term.",
+      "clause": "egf-normalization",
+      "conclusion": "Both conclusions use the same scaled coefficient on the left of the equality to a witness.",
+      "definitions": "Multiply coeff n A by the rational cast of n! to recover the exponential coefficient.",
+      "dependencies": "Each factorial is invertible in ℚ. The fixed dossier identifies this scaling as eCoeff.",
+      "hypotheses": "The series is rational and its constant vanishes, giving the displayed coefficientwise expansion.",
+      "nonvacuity": "The example gives initial EGF terms and the fixed solution pair supplies the series for all degrees.",
+      "quantifiers": "This definition applies to every natural n≥1. Both branches inline the same coefficient.",
+      "scope_and_credit": "The factorial denominators in EXAMPLE and multiplication by n! in PROG specify the EGF convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices 1 and 2 are included here and have listed values 1 and 2. The conclusion starts at 1.",
+      "clause": "positive-integrality",
+      "conclusion": "The first conjunct establishes integrality of every positive-index factorial-scaled coefficient.",
+      "definitions": "Membership in ℤ means equality to the image of an integer under the rational cast.",
+      "dependencies": "This uses EGF scaling and the embedding of integers in the rationals.",
+      "hypotheses": "All four defining conditions are assumed. Integrality is a conclusion of this implication.",
+      "nonvacuity": "The fixed source_equation supplies an admissible pair and result supplies an integer witness.",
+      "quantifiers": "For each natural n≥1 an integer a may depend on the index and the admissible pair.",
+      "scope_and_credit": "Integer-valuedness is implicit in the source sequence. The sole COMMENTS conjecture concerns divisibility.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices 1 and 2 are outside the branch. Index 3 is the first included and has listed value 10.",
+      "clause": "divisibility-by-ten",
+      "conclusion": "The second conjunct states the full positive divisibility claim for every n>2.",
+      "definitions": "Membership in 10ℤ is equality to ten times an integer, compared after the rational cast.",
+      "dependencies": "The branch multiplies by ten in ℤ before casting to ℚ and compares the same EGF coefficient.",
+      "hypotheses": "Both branches use the same four conditions. The strict index bound belongs to this branch.",
+      "nonvacuity": "The fixed source pair satisfies the antecedent and n=3 satisfies the strict bound.",
+      "quantifiers": "The second branch quantifies over every natural n>2 and then supplies an integer k.",
+      "scope_and_credit": "Hanna is credited for the exact COMMENTS assertion. Fixed TrureTuring result supplies the later proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2dac20804738da49b908bcf92e3805c2663dcf80cc6239a2e19f676e4f928c6c",
+  "repository": "lean4human/L4H-20261210-111234-9308-hanna-a277403-divisibility-by-ten",
+  "reviewer_operation": "site-review-liOj9rEzvLOGBa3xjLLuI-gehT5SWmr-J4yUh-pG4FY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS entry contains one conjecture, in COMMENTS. NAME, OFFSET, FORMULA and EXAMPLE supply the normalized primitive, composition and positive-index EGF convention. The frozen README and Lean preserve the four defining conditions, express the integer-sequence convention as a conclusion and assert divisibility for every n>2. The additional FORMULA and RELATED SERIES material states identities, and CROSSREFS points to other entries. There is no second independent question in A277403.",
+  "source_digest": "fdcd325d7ccaefc7fb6667b2e763a04bbb631dfd5205c01f97284945c7f388e6",
+  "target_id": "proposition"
+}
